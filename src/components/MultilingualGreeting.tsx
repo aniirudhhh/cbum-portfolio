@@ -13,10 +13,7 @@ const devanagari = Noto_Sans_Devanagari({
 const greetings = [
   { text: "Hey there!", lang: "en" },
   { text: "नमस्ते!", lang: "hi" },
-  { text: "ನಮಸ್ಕಾರ!", lang: "kn" },
-  { text: "¡Hola!", lang: "es" },
-  { text: "Bonjour!", lang: "fr" },
-  { text: "こんにちは!", lang: "ja" },
+  { text: "Hallo!", lang: "de" },
 ];
 
 export function MultilingualGreeting({ active }: { active: boolean }) {
@@ -36,7 +33,7 @@ export function MultilingualGreeting({ active }: { active: boolean }) {
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={greeting.lang} lang={greeting.lang}
           className={`absolute inset-0 flex items-center justify-center whitespace-nowrap ${greeting.lang === "hi" ? devanagari.className : ""}`}
-          style={{ letterSpacing: greeting.lang === "hi" ? "normal" : undefined, fontSize: greeting.lang === "ja" ? "0.7em" : "1em", fontStyle: ["hi", "kn", "ja"].includes(greeting.lang) ? "normal" : "inherit" }}
+          style={{ letterSpacing: greeting.lang === "hi" ? "normal" : undefined, fontStyle: greeting.lang === "hi" ? "normal" : "inherit" }}
           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: reducedMotion ? 0 : 0.35, ease: "easeInOut" }}>

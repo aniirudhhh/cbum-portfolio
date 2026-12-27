@@ -1,11 +1,11 @@
 "use client";
 
 import { MultilingualGreeting } from "@/components/MultilingualGreeting";
-import { ScrambleLabel } from "@/components/ui/text-scramble";
 
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import portrait from "../../public/shivam-portrait-3d-original.png";
 import { MagneticButton } from "@/components/MagneticButton";
 import { useStartupComplete } from "@/lib/startup";
@@ -74,22 +74,22 @@ export function Hero() {
   }, [startupComplete]);
 
   return (
-    <section id="hero" ref={container} data-intro-pending={!startupComplete} className="relative w-screen left-1/2 -translate-x-1/2 min-h-0 md:min-h-[100svh] flex flex-col items-center justify-start md:justify-end pt-[135px] md:pt-0 overflow-hidden bg-background">
+    <section id="hero" ref={container} data-intro-pending={!startupComplete} className="relative w-screen left-1/2 -translate-x-1/2 min-h-0 xl:min-h-[100svh] flex flex-col items-center justify-start xl:justify-end pt-[150px] sm:pt-[175px] xl:pt-0 overflow-hidden bg-background">
 
       {/* Background Cursive Text */}
-      <div className="absolute top-[105px] mt-0 md:top-[25%] md:-mt-[40px] w-full flex justify-center pointer-events-none z-0 px-4">
-        <p aria-hidden="true" className="hero-cursive font-display text-[3.25rem] sm:text-[5rem] md:text-[clamp(5rem,18vw,16rem)] italic font-light text-foreground/30 tracking-tighter leading-none whitespace-nowrap">
+      <div className="absolute top-[80px] xl:top-[11svh] w-full flex justify-center pointer-events-none z-0 px-4">
+        <p aria-hidden="true" className="hero-cursive font-display text-[3.25rem] sm:text-[4.5rem] xl:text-[min(11vw,16svh)] italic font-light text-foreground/30 tracking-tighter leading-none whitespace-nowrap">
           <span className="hero-depth-background inline-block"><MultilingualGreeting active={startupComplete} /></span>
         </p>
       </div>
 
       {/* Main Portrait */}
-      <div className="hero-portrait relative z-10 w-full max-w-[340px] md:max-w-[500px] lg:max-w-[650px] flex-none flex justify-center items-end mt-0 mask-image-bottom-fade">
+      <div className="hero-portrait relative z-10 w-full max-w-[340px] xl:max-w-[min(650px,64svh)] flex-none flex justify-center items-end mt-0 mask-image-bottom-fade">
         <div className="hero-depth-portrait w-full">
         <Image
           src={portrait}
           alt="Shivam Kumar"
-          sizes="(min-width: 1024px) 650px, (min-width: 768px) 500px, 340px"
+          sizes="(min-width: 1280px) 650px, 340px"
           loading="eager"
           fetchPriority="high"
           className="w-full h-auto object-contain drop-shadow-2xl mix-blend-multiply contrast-[1.05]"
@@ -98,25 +98,28 @@ export function Hero() {
       </div>
 
       {/* Responsive Text Container */}
-      <div className="w-full max-w-[1480px] flex flex-col md:block z-20 px-6 sm:px-12 -mt-[72px] md:mt-0 pb-8 pt-0 md:p-0 shrink-0">
+      <div className="w-full max-w-[1480px] flex flex-col xl:block z-20 px-6 sm:px-12 -mt-[72px] xl:mt-0 pb-8 pt-0 xl:p-0 shrink-0">
 
         {/* Left / Top Text */}
-        <div className="hero-text-left mt-0 md:absolute md:bottom-[8%] md:left-12 lg:left-24 flex flex-col items-start mb-2 md:mb-0">
-          <h1 className="hero-depth-name font-display text-[3.5rem] leading-[0.9] md:text-[clamp(4rem,7.5vw,6.5rem)] font-bold tracking-tight md:leading-[0.85] uppercase text-foreground">
-            I'M <br /> SHIVAM
+        <div className="hero-text-left mt-0 xl:absolute xl:bottom-[8%] xl:left-24 flex flex-col items-start mb-2 xl:mb-0">
+          <h1 className="hero-depth-name font-display text-[3.5rem] leading-[0.9] xl:text-[clamp(4rem,7.5vw,6.5rem)] font-bold tracking-tight xl:leading-[0.85] uppercase text-foreground">
+            I'M <br /> SHIVAM<span className="sr-only"> Kumar</span>
           </h1>
         </div>
 
         {/* Right / Bottom Text */}
-        <div className="hero-text-right md:absolute md:bottom-[8%] md:right-[220px] lg:right-[240px] flex flex-col items-start md:text-left">
-          <h2 className="font-display text-[1.1rem] leading-snug md:text-[clamp(1.2rem,2.2vw,2.2rem)] font-bold tracking-tight md:leading-tight uppercase text-foreground/80 md:text-foreground md:max-w-[300px]">
-            Product <span className="md:hidden">•</span><br className="hidden md:block"/> Growth <span className="md:hidden">•</span><br className="hidden md:block"/> Analytics
+        <div className="hero-text-right xl:absolute xl:bottom-[8%] xl:right-[240px] flex flex-col items-start xl:text-left">
+          <h2 className="font-display text-[1.1rem] leading-snug xl:text-[clamp(1.2rem,2.2vw,2.2rem)] font-bold tracking-tight xl:leading-tight uppercase text-foreground/80 xl:text-foreground xl:max-w-[300px]">
+            Product <span className="xl:hidden">•</span><br className="hidden xl:block"/> Growth <span className="xl:hidden">•</span><br className="hidden xl:block"/> Analytics
           </h2>
           <p className="mt-4 max-w-[260px] text-sm leading-relaxed text-foreground/70">
             Bringing hands-on experience in entrepreneurship, marketing and operations to product and growth problems.
           </p>
           <MagneticButton className="mt-5">
-            <a href="/shivam-resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex rounded-[2px] bg-foreground px-6 py-3 text-sm font-semibold text-background hover:bg-black/80 dark:hover:bg-white/80 transition-colors"><ScrambleLabel>View résumé</ScrambleLabel></a>
+            <a href="/shivam-resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-btn nav-btn-menu nav-btn-lg">
+              <span className="nav-roll"><span data-text="View résumé">View résumé</span></span>
+              <span className="nav-icon"><ArrowRight size={18} aria-hidden="true" /></span>
+            </a>
           </MagneticButton>
         </div>
 

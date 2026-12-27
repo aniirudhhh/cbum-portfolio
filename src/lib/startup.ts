@@ -8,8 +8,10 @@ let robotReady = false;
 const robotListeners = new Set<() => void>();
 
 export function markRobotReady() {
+  if (robotReady) return;
   robotReady = true;
   robotListeners.forEach((listener) => listener());
+  robotListeners.clear();
 }
 
 export function waitForRobot(callback: () => void) {

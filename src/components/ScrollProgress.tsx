@@ -41,7 +41,7 @@ export function ScrollProgress() {
 
   return (
     <div
-      className={`hidden md:block fixed bottom-6 left-6 md:bottom-10 md:left-10 z-[90] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`hidden lg:block fixed bottom-6 left-1.5 z-[90] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"
       }`}
     >
@@ -49,7 +49,7 @@ export function ScrollProgress() {
         <button
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="relative flex items-center justify-center w-14 h-14 rounded-full bg-background/80 backdrop-blur-xl shadow-lg border border-black/5 hover:bg-black/5 transition-colors group"
+          className="relative flex items-center justify-center w-9 h-9 rounded-full bg-background/80 backdrop-blur-xl shadow-lg border border-black/5 hover:bg-black/5 transition-colors group"
         >
           <svg className="absolute top-0 left-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 56 56">
             <circle
@@ -73,7 +73,7 @@ export function ScrollProgress() {
               className="text-foreground"
             />
           </svg>
-          <ArrowUp size={20} strokeWidth={2.5} className="text-foreground z-10 transition-transform duration-300 ease-out group-hover:-translate-y-1" />
+          <ArrowUp size={14} strokeWidth={2.5} className="text-foreground z-10 transition-transform duration-300 ease-out group-hover:-translate-y-1" />
         </button>
       </MagneticButton>
     </div>

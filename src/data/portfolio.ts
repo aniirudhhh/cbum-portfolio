@@ -1,45 +1,44 @@
 export const portfolioFacts = [
   "Shivam brings hands-on business experience to product, growth and analytics problems.",
-  "Shivam co-founded LightBite, a profitable food venture that served over 300 customers.",
-  "At LightBite, Shivam managed over 25 SKUs while coordinating vendors and B2B outreach.",
-  "At Numero Uno, Shivam published over 16 SEO articles and created over 7 visual creatives.",
-  "Shivam used GA4 and Google Business Profile to monitor website activity during his marketing internship.",
-  "At Jyothi Wood Trading Company, Shivam audited inventory and supported billing and dispatch workflows.",
-  "Shivam studied Business Administration with a specialization in Data Analytics and Marketing in Bangalore.",
-  "Shivam completed AI Product Management training through IIT Roorkee iHUB and Masai.",
-  "Shivam is interested in consumer psychology and practical applications of generative AI.",
+  "Shivam co-founded LightBite, bringing street food vendors online for working professionals in PGs and hostels and serving 300+ customers over 6 months.",
+  "At LightBite, Shivam ran 20+ customer interviews, redesigned the ordering flow from 5 steps to 3 in Figma, and analysed sales across 25+ items in Google Sheets to promote the top 5 combos (+22% average order value).",
+  "As Growth & Operations Associate at Numero Uno Marketing (Sept 2026 - Nov 2026), Shivam built Looker Studio dashboards from GA4 data, planned a 30-day website and content restructuring, coordinated with a freelance web developer, and drafted a 10-part AI visibility (AEO/GEO) blog series.",
+  "As Digital Marketing Intern at Numero Uno Marketing (Dec 2025 - Mar 2026), Shivam researched topics for Fit24 and Vitalyears, published 16+ articles on WordPress with Figma graphics, and ran Meta ads A/B tests where the winning variant improved CTR by about 14% (relative).",
+  "At Jyothi Wood Trading Company, Shivam counted and checked stock, matched the manual register with computer records, and tracked incoming and dispatched orders.",
+  "Shivam completed a BBA in Data Analytics & Marketing at T. John Group of Institutions, Bengaluru (2023 - 2026) with a CGPA of 7.85.",
+  "Shivam completed the Future-Ready Product Management with Applied AI Program through iHUB DivyaSampark, IIT Roorkee, and the Google Analytics Certification through Great Learning.",
+  "Shivam designed ZeptoAssist AI as a concept with an unpublished Lovable.dev front-end prototype using mock order data (no real AI or backend connected), not a live product.",
 ];
 
 export const metrics = [
-  { value: "300+", label: "Unique customers served at LightBite" },
-  { value: "25+", label: "Active SKUs managed" },
-  { value: "16+", label: "SEO-optimized articles published" },
-  { value: "7+", label: "Visual creatives designed" }
+  { value: "300+", label: "Customers served at LightBite" },
+  { value: "22%", label: "Higher average order value" },
+  { value: "16+", label: "Articles published" }
 ];
 
 export const expertise = [
   {
     title: "Product Management",
-    description: "Turn customer problems into clear requirements, user journeys and testable product ideas, drawing on my product management training.",
-    detail: "For ZeptoAssist AI, an AI product management case study completed through IIT Roorkee iHUB x Masai, I analyzed post-delivery support complaints and wrote the PRD, user stories and risk mitigation matrix. I also defined experimentation metrics, an A/B testing framework and a phased rollout plan. This was a training project and prototype, rather than a live product launch.",
+    description: "Turn customer problems into clear requirements, user stories, user journeys and testable product ideas.",
+    detail: "For ZeptoAssist AI (Concept & Prototype, May 2026 - June 2026), I read 40+ public reviews across Play Store, App Store, MouthShut and Trustpilot and grouped them into 5 main customer problems. I wrote a PRD covering user stories, acceptance criteria, confidence thresholds, fraud checks, a Rs. 500 auto-refund cap and human escalation for food-safety complaints, and planned metrics, an A/B test and a phased rollout. The under-3-minute resolution time is a target versus an estimated 35 minutes today, not an achieved result.",
     dark: false
   },
   {
     title: "AI & Systems",
-    description: "Explore how language models, retrieval and prompt design can support practical workflows and early product prototypes.",
-    detail: "In the ZeptoAssist AI case study, I designed an LLM and RAG workflow to triage post-delivery support issues and built a functional prototype using Lovable.dev, Claude API and Make.com. The work explored how relevant information could support automated responses and faster issue handling; it does not represent a deployed system or verified production results.",
+    description: "Explore LLM and RAG concepts, prompt writing and front-end prototyping to map practical workflow ideas.",
+    detail: "For ZeptoAssist AI, I designed a concept with an unpublished front-end prototype built in Lovable.dev using mock order data to show the refund and human-escalation flows, alongside Figma and Claude and ChatGPT for drafting. No real AI or backend is connected, and it is not a live product.",
     dark: false
   },
   {
     title: "Digital Marketing",
-    description: "Create search-focused content and visual creatives, manage publishing, and support audience targeting and campaign testing.",
-    detail: "During my internship at Numero Uno Marketing, I worked on SEO campaigns for Fit24 and Vitalyears, published 16+ optimized articles and created 7+ visual creatives using Canva and Figma. I managed WordPress content updates, monitored search traffic and interaction trends, and assisted with audience segmentation and creative testing on Meta Ads.",
+    description: "Research topics, publish WordPress content with Figma graphics, draft AEO/GEO blogs and run Meta ads A/B tests.",
+    detail: "At Numero Uno Marketing, I worked across two roles. As a Digital Marketing Intern (Dec 2025 - Mar 2026), I researched topics for Fit24 and Vitalyears using Google autocomplete, Keyword Planner and trending searches, published 16+ WordPress articles with Figma graphics, and ran Meta ads A/B tests one change at a time (winning variant improved CTR by about 14% relative). As a Growth & Operations Associate (Sept 2026 - Nov 2026), I planned and drafted a 10-part AI visibility (AEO/GEO) blog series.",
     dark: true
   },
   {
     title: "Analytics & Operations",
-    description: "Monitor website activity in GA4, check inventory and billing records, and coordinate sales and dispatch workflows.",
-    detail: "At Numero Uno Marketing, I used Google Analytics and Google Business Profile to monitor traffic and interactions. At Jyothi Wood Trading Company, I checked physical inventory against billing records, used standardized checklists and coordinated sales and dispatch handoffs. Running LightBite also gave me practical experience managing 25+ active SKUs and vendor supply for a food venture serving 300+ customers.",
+    description: "Build Looker Studio dashboards from GA4 data, check stock and records, and track orders and vendor coordination.",
+    detail: "As Growth & Operations Associate at Numero Uno Marketing, I built Looker Studio dashboards from GA4 data to decide which website pages to fix first, planned a 30-day website and content restructuring with short requirement docs, and explained website audit findings to non-technical people. At Jyothi Wood Trading Company, I counted and checked stock, matched the manual register with computer records, and tracked incoming and dispatched orders. At LightBite, I analysed sales across 25+ items in Google Sheets and managed pricing, inventory and vendor coordination.",
     dark: false
   }
 ];
@@ -47,27 +46,35 @@ export const expertise = [
 export const experience = [
   {
     id: 1,
-    role: "Digital Marketing Intern",
+    role: "Growth & Operations Associate",
     company: "Numero Uno Marketing Pvt. Ltd.",
-    location: "Bangalore, Karnataka",
-    dates: "DEC 2025 — MAR 2026",
-    summary: "Published 16+ SEO-optimized articles and created 7+ visual creatives. Managed WordPress content, monitored GA4 and Google Business Profile, and supported Meta Ads audience targeting and testing."
+    location: "Bengaluru, Karnataka",
+    dates: "SEPT 2026 — NOV 2026",
+    summary: "Built Looker Studio dashboards from GA4 data to prioritise website fixes, planned a 30-day website and content restructuring with short requirement docs, coordinated with a freelance web developer, planned and drafted a 10-part AI visibility (AEO/GEO) blog series, and explained website audit findings to non-technical people. Role ended because the company stopped operations."
   },
   {
     id: 2,
-    role: "Operations Intern",
-    company: "Jyothi Wood Trading Company",
-    location: "Bangalore, Karnataka",
-    dates: "SEP 2025 — OCT 2025",
-    summary: "Audited inventory, checked billing records and coordinated sales and dispatch workflows to support accurate stock tracking and order fulfillment."
+    role: "Digital Marketing Intern",
+    company: "Numero Uno Marketing Pvt. Ltd.",
+    location: "Bengaluru, Karnataka",
+    dates: "DEC 2025 — MAR 2026",
+    summary: "Researched topics for Fit24 and Vitalyears using Google autocomplete, Keyword Planner and trending searches. Published 16+ articles on WordPress with Figma graphics. Ran Meta ads A/B tests one change at a time; the winning variant improved click-through rate by about 14% (relative)."
   },
   {
     id: 3,
+    role: "Operations Intern",
+    company: "Jyothi Wood Trading Company",
+    location: "Bengaluru, Karnataka",
+    dates: "SEP 2025 — OCT 2025",
+    summary: "Counted and checked stock, matched the manual register with computer records, and tracked incoming and dispatched orders."
+  },
+  {
+    id: 4,
     role: "Co-Founder",
     company: "LightBite",
-    location: "Bangalore, Karnataka",
+    location: "Bengaluru, Karnataka",
     dates: "MAR 2025 — AUG 2025",
-    summary: "Co-founded and operated a profitable food venture serving 300+ customers. Managed 25+ SKUs, coordinated vendors and handled B2B outreach alongside daily operations.",
+    summary: "Brought street food vendors online, mainly for working professionals living in PGs and hostels. Ran 20+ customer interviews, redesigned the ordering flow from 5 steps to 3 in Figma, analysed sales across 25+ items in Google Sheets, and promoted the top 5 combos (average order value rose 22%). Served 300+ customers over 6 months while managing pricing, inventory and vendor coordination.",
     highlight: true
   }
 ];
@@ -75,11 +82,11 @@ export const experience = [
 export const education = [
   {
     degree: "Bachelor of Business Administration",
-    institution: "T. John Group of Institutions, Bangalore",
+    institution: "T. John Group of Institutions, Bengaluru",
     specialization: "Data Analytics & Marketing",
-    graduated: "2026",
+    graduated: "2023 — 2026",
     cgpa: "7.85",
-    detail: "I completed my BBA at T. John Group of Institutions in Bangalore in 2026, specializing in Data Analytics and Marketing, with a CGPA of 7.85. My portfolio brings that academic focus together with experience in digital marketing, business operations and co-founding LightBite."
+    detail: "I completed my BBA at T. John Group of Institutions, Bengaluru (2023 — 2026), specializing in Data Analytics and Marketing, with a CGPA of 7.85. My portfolio brings that academic focus together with experience in digital marketing, growth, operations and co-founding LightBite."
   },
   {
     degree: "Higher Secondary",
@@ -93,23 +100,24 @@ export const education = [
 
 export const certifications = [
   {
-    title: "AI Product Management Certification",
-    issuer: "IIT Roorkee iHUB x Masai",
-    detail: "My AI Product Management training included the ZeptoAssist AI case study. I wrote a PRD, user stories and a risk mitigation matrix, designed an LLM and RAG support workflow, and built a prototype using Lovable.dev, Claude API and Make.com. I also defined experimentation metrics and a phased rollout plan."
+    title: "Future-Ready Product Management with Applied AI Program",
+    issuer: "iHUB DivyaSampark, IIT Roorkee",
+    detail: "Completed the Future-Ready Product Management with Applied AI Program through iHUB DivyaSampark, IIT Roorkee, covering product management fundamentals and applied AI concepts."
   },
   {
     title: "Google Analytics Certification",
     issuer: "Great Learning",
-    detail: "I completed a Google Analytics certification through Great Learning. During my digital marketing internship at Numero Uno Marketing, I also monitored search traffic and interaction trends through Google Analytics and Google Business Profile to support content and campaign decisions."
+    detail: "Completed the Google Analytics Certification through Great Learning, supporting my work analysing website data in GA4 and building Looker Studio dashboards."
   }
 ];
 
 export const toolkit = {
-  PRODUCT: ["PRD Writing", "User Journey Mapping", "Product Discovery", "Jira", "A/B Testing", "GTM Strategy"],
-  AI: ["LLM Integration", "RAG Architecture", "Prompt Optimization", "Lovable.dev", "Make.com", "Claude API"],
-  MARKETING: ["SEO", "Content Strategy", "Meta Ads Manager"],
-  ANALYTICS: ["GA4", "Mixpanel", "Excel", "Power BI", "Google Data Studio"],
-  "DESIGN / CMS": ["Figma", "Canva", "WordPress"]
+  PRODUCT: ["PRD Writing", "User Stories", "User Research", "User Journey Mapping", "Wireframing", "Prioritization", "A/B Testing", "Go-to-Market Planning"],
+  AI: ["LLM & RAG Concepts", "Prompt Writing", "Lovable.dev", "Claude", "ChatGPT"],
+  MARKETING: ["Topic Research", "Content Publishing", "Basic SEO", "AEO/GEO", "Meta Ads Manager"],
+  ANALYTICS: ["GA4", "Looker Studio", "Google Search Console", "Google Sheets", "MS Excel (basic)"],
+  OPERATIONS: ["Order Tracking", "Inventory Checking", "Record Matching", "Vendor Coordination", "Reporting"],
+  "DESIGN / CMS": ["Figma", "WordPress"]
 };
 
 export const interests = [
@@ -128,5 +136,5 @@ export const interests = [
 ];
 
 export const marqueeTools = [
-  "GA4", "Mixpanel", "Jira", "Power BI", "Excel", "Meta Ads", "Figma", "Canva", "WordPress", "Claude API"
+  "GA4", "Looker Studio", "Google Search Console", "Google Sheets", "MS Excel (basic)", "Meta Ads Manager", "Figma", "WordPress", "Lovable.dev", "Claude"
 ];

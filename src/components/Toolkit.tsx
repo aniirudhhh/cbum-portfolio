@@ -6,37 +6,45 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { toolkit } from "@/data/portfolio";
 import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
 import {
-  FileText, Route, Compass, Layout, GitCompare, Rocket,
-  Brain, Network, Sparkles, Heart, GitMerge, Bot,
-  TrendingUp, PenTool, Megaphone, LineChart, PieChart,
-  FileSpreadsheet, BarChart, LayoutDashboard,
-  Palette, LayoutTemplate, CheckCircle2
+  FileText, BookOpen, Users, Route, Frame, ListOrdered, GitCompare, Rocket,
+  Brain, Sparkles, Heart, Bot, MessageSquare,
+  Search, Upload, TrendingUp, Globe, Megaphone,
+  LineChart, LayoutDashboard, BarChart3, Table2, FileSpreadsheet,
+  PackageCheck, ClipboardCheck, FileCheck2, Handshake, FileBarChart,
+  PenTool, LayoutTemplate, CheckCircle2
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 const iconMap: Record<string, LucideIcon> = {
   "PRD Writing": FileText,
+  "User Stories": BookOpen,
+  "User Research": Users,
   "User Journey Mapping": Route,
-  "Product Discovery": Compass,
-  "Jira": Layout,
+  "Wireframing": Frame,
+  "Prioritization": ListOrdered,
   "A/B Testing": GitCompare,
-  "GTM Strategy": Rocket,
-  "LLM Integration": Brain,
-  "RAG Architecture": Network,
-  "Prompt Optimization": Sparkles,
+  "Go-to-Market Planning": Rocket,
+  "LLM & RAG Concepts": Brain,
+  "Prompt Writing": Sparkles,
   "Lovable.dev": Heart,
-  "Make.com": GitMerge,
-  "Claude API": Bot,
-  "SEO": TrendingUp,
-  "Content Strategy": PenTool,
+  "Claude": Bot,
+  "ChatGPT": MessageSquare,
+  "Topic Research": Search,
+  "Content Publishing": Upload,
+  "Basic SEO": TrendingUp,
+  "AEO/GEO": Globe,
   "Meta Ads Manager": Megaphone,
   "GA4": LineChart,
-  "Mixpanel": PieChart,
-  "Excel": FileSpreadsheet,
-  "Power BI": BarChart,
-  "Google Data Studio": LayoutDashboard,
+  "Looker Studio": LayoutDashboard,
+  "Google Search Console": BarChart3,
+  "Google Sheets": Table2,
+  "MS Excel (basic)": FileSpreadsheet,
+  "Order Tracking": PackageCheck,
+  "Inventory Checking": ClipboardCheck,
+  "Record Matching": FileCheck2,
+  "Vendor Coordination": Handshake,
+  "Reporting": FileBarChart,
   "Figma": PenTool,
-  "Canva": Palette,
   "WordPress": LayoutTemplate
 };
 

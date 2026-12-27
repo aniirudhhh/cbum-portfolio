@@ -82,8 +82,9 @@ export function KineticNavigation() {
 
   return <>
     <button ref={trigger} type="button" onClick={show} aria-label="Open menu" aria-expanded={open} aria-controls="kinetic-navigation"
-      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-xs font-semibold bg-background/70 hover:bg-card-soft">
-      Menu <Plus size={18} aria-hidden="true" />
+      className="nav-btn nav-btn-menu">
+      <span className="nav-roll"><span data-text="Menu">Menu</span></span>
+      <span className="nav-icon"><Plus size={17} aria-hidden="true" /></span>
     </button>
     <dialog ref={dialog} id="kinetic-navigation" aria-label="Navigation menu" className="kinetic-dialog" data-lenis-prevent
       onCancel={event => { event.preventDefault(); close(); }}

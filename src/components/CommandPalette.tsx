@@ -87,7 +87,7 @@ export function CommandPalette() {
       {
         id: "cs-zepto",
         title: "ZeptoAssist AI",
-        subtitle: "Flagship case study · AI product & RAG prototype",
+        subtitle: "Concept & prototype · Lovable.dev UI (mock data)",
         category: "Case Studies",
         icon: Sparkles,
         action: () => scrollToSection("projects")
@@ -95,7 +95,7 @@ export function CommandPalette() {
       {
         id: "cs-lightbite",
         title: "LightBite",
-        subtitle: "Founder case study · 300+ customers",
+        subtitle: "Founder case study · 300+ customers, +22% AOV",
         category: "Case Studies",
         icon: Layers,
         action: () => scrollToSection("projects")
@@ -103,7 +103,7 @@ export function CommandPalette() {
       {
         id: "cs-numerouno",
         title: "Numero Uno",
-        subtitle: "Digital marketing · SEO & growth",
+        subtitle: "Growth, ops & digital marketing",
         category: "Case Studies",
         icon: BookOpen,
         action: () => scrollToSection("projects")
@@ -121,7 +121,7 @@ export function CommandPalette() {
       {
         id: "nav-experience",
         title: "Experience & Roles",
-        subtitle: "Numero Uno, Jyothi Wood & LightBite founder",
+        subtitle: "Numero Uno, Jyothi Wood & LightBite",
         category: "Navigation",
         icon: Briefcase,
         action: () => scrollToSection("experience")
@@ -137,7 +137,7 @@ export function CommandPalette() {
       {
         id: "nav-certifications",
         title: "Certifications",
-        subtitle: "IIT Roorkee AI PM & Google Analytics 4",
+        subtitle: "IIT Roorkee AI PM & Google Analytics",
         category: "Navigation",
         icon: Award,
         action: () => scrollToSection("education")
@@ -145,7 +145,7 @@ export function CommandPalette() {
       {
         id: "nav-toolkit",
         title: "Toolkit & Methods",
-        subtitle: "PRD, RAG, GA4, Meta Ads, Figma, Jira",
+        subtitle: "PRD, GA4, Looker Studio, Meta Ads, Figma",
         category: "Navigation",
         icon: Wrench,
         action: () => scrollToSection("toolkit")
@@ -228,7 +228,7 @@ export function CommandPalette() {
         icon: Bot,
         action: () => {
           setIsOpen(false);
-          const companion = document.querySelector(".robot-about") as HTMLElement | null;
+          const companion = (document.querySelector(".robot-about") || document.querySelector(".robot-restore")) as HTMLElement | null;
           if (companion) {
             companion.click();
           } else {
@@ -405,7 +405,7 @@ export function CommandPalette() {
             >
               {/* Clean Search Input Bar */}
               <div className="flex items-center px-5 py-5 border-b border-white/10 gap-3.5 bg-white/[0.02]">
-                <Search size={20} className="text-violet-300/80 shrink-0" />
+                <Search size={20} className="text-blue-300/80 shrink-0" />
                 <input
                   ref={inputRef}
                   value={search}
@@ -474,9 +474,9 @@ export function CommandPalette() {
                           data-command-item={idx}
                           onClick={() => cmd.action()}
                           onMouseEnter={() => setSelectedIndex(idx)}
-                          className={`group w-full text-left px-3 py-3 rounded-xl border transition-colors duration-150 cursor-pointer flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-violet-400 ${
+                          className={`group w-full text-left px-3 py-3 rounded-xl border transition-colors duration-150 cursor-pointer flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-blue-400 ${
                             isSelected
-                              ? "bg-violet-400/[0.12] border-violet-400/25 text-white shadow-[inset_3px_0_0_rgba(167,139,250,0.8)]"
+                              ? "bg-blue-400/[0.12] border-blue-400/25 text-white shadow-[inset_3px_0_0_rgba(59,130,246,0.8)]"
                               : "border-transparent text-white/70 hover:bg-white/[0.04]"
                           }`}
                         >
@@ -484,7 +484,7 @@ export function CommandPalette() {
                           <div className="flex items-center gap-3 min-w-0">
                             <div
                               className={`shrink-0 w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${
-                                isSelected ? "bg-violet-400/15 text-violet-200" : "bg-white/5 text-white/55"
+                                isSelected ? "bg-blue-400/15 text-blue-200" : "bg-white/5 text-white/55"
                               }`}
                             >
                               <Icon size={16} />
@@ -514,7 +514,7 @@ export function CommandPalette() {
                             {cmd.id === "act-linkedin" ? (
                               <ExternalLink size={14} className="text-white/45" />
                             ) : isSelected ? (
-                              <kbd className="hidden sm:block text-xs px-1.5 py-0.5 rounded border border-violet-300/20 bg-violet-300/10 text-violet-200">↵</kbd>
+                              <kbd className="hidden sm:block text-xs px-1.5 py-0.5 rounded border border-blue-300/20 bg-blue-300/10 text-blue-200">↵</kbd>
                             ) : (
                               <ArrowRight size={14} className="text-white/20" />
                             )}

@@ -54,6 +54,8 @@ export function RobotCanvas({ url = "/astra_robot.glb" }: { url?: string }) {
   const [thinking, setThinking] = useState(false);
   const requestVersion = useRef(0);
   const questionControl = useRef<HTMLDivElement>(null);
+  const questionInput = useRef<HTMLInputElement>(null);
+  const userChoice = useRef<"minimized" | "open" | null>(null);
   const [messageKind, setMessageKind] = useState<"greeting" | "answer">("greeting");
   const [speaking, setSpeaking] = useState(false);
   const [minimized, setMinimized] = useState(false);
@@ -88,6 +90,29 @@ export function RobotCanvas({ url = "/astra_robot.glb" }: { url?: string }) {
     const timeout = window.setTimeout(() => { setInputOpen(false); setInputClosing(false); }, reducedMotion ? 0 : 240);
     return () => window.clearTimeout(timeout);
   }, [inputClosing, reducedMotion]);
+
+  useEffect(() => {
+    if (!inputOpen || inputClosing) return;
+    const frame = window.requestAnimationFrame(() => {
+      questionInput.current?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [inputOpen, inputClosing]);
+
+  useEffect(() => {
+    const syncWithScroll = () => {
+      if (userChoice.current !== null || inputOpen || inputClosing || thinking || speaking) return;
+      const vh = window.innerHeight || 800;
+      if (window.scrollY > vh * 0.6) setMinimized(true);
+      else if (window.scrollY <= vh * 0.25) setMinimized(false);
+    };
+    window.addEventListener("scroll", syncWithScroll, { passive: true });
+    window.addEventListener("resize", syncWithScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", syncWithScroll);
+      window.removeEventListener("resize", syncWithScroll);
+    };
+  }, [inputOpen, inputClosing, thinking, speaking]);
 
   useEffect(() => {
     if (minimized || reducedMotion) return;
@@ -145,13 +170,38 @@ export function RobotCanvas({ url = "/astra_robot.glb" }: { url?: string }) {
   return (
     <aside className={`robot-companion ${minimized ? "is-minimized" : ""}`} aria-label="Interactive robot companion">
       {minimized ? (
-        <button className="robot-restore" onClick={() => setMinimized(false)} aria-label="Show robot companion">✦</button>
+        <button
+          type="button"
+          className="robot-restore"
+          onClick={() => {
+            userChoice.current = "open";
+            setMinimized(false);
+            setInputClosing(false);
+            setInputOpen(true);
+          }}
+          aria-label="Ask about me — open robot companion"
+        >
+          ✦ Ask about me
+        </button>
       ) : (
         <>
           <div className="robot-speech" role={speaking ? "status" : undefined} aria-live={speaking ? "polite" : "off"} data-visible={speaking || !!scrollMessage}>
             {speaking && interaction > 0 ? (messageKind === "answer" ? answer : greeting.text) : scrollMessage}
           </div>
-          <button className="robot-minimize" onClick={() => { setMinimized(true); setSpeaking(false); setInputOpen(false); }} aria-label="Minimize robot companion">−</button>
+          <button
+            type="button"
+            className="robot-minimize"
+            onClick={() => {
+              userChoice.current = "minimized";
+              setMinimized(true);
+              setSpeaking(false);
+              setInputOpen(false);
+              setInputClosing(false);
+            }}
+            aria-label="Minimize robot companion"
+          >
+            −
+          </button>
           <div className="robot-stage" role="button" tabIndex={0} aria-label="Click robot for an expression and greeting" title="Hover to look around. Drag to rotate, or use the left and right arrow keys."
           onPointerEnter={() => setRobotEngaged(true)}
           onFocus={() => setRobotEngaged(true)}
@@ -226,7 +276,7 @@ export function RobotCanvas({ url = "/astra_robot.glb" }: { url?: string }) {
           <div ref={questionControl} className="robot-question-control" data-open={inputOpen} data-closing={inputClosing}>
             {inputOpen ? (
               <form className="robot-question-form" onSubmit={(event) => { event.preventDefault(); askQuestion(); }}>
-                <input autoFocus aria-label="Ask about Shivam" placeholder="Ask about me…" maxLength={300} value={draft}
+                <input ref={questionInput} aria-label="Ask about Shivam" placeholder="Ask about me…" maxLength={300} value={draft}
                   onChange={(event) => setDraft(event.target.value)}
                   onKeyDown={(event) => { if (event.key === "Escape") setInputClosing(true); }} />
                 <button type="submit" disabled={!draft.trim() || thinking} aria-label="Send question">{thinking ? "Wait…" : "Ask"}</button>

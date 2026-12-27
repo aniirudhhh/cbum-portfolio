@@ -19,6 +19,7 @@ export function CustomCursor({ inDialog = false }: { inDialog?: boolean }) {
       const syncReveal = () => {
         if (!revealing) return;
         const bounds = cursor.getBoundingClientRect();
+        if (!bounds.width) return;
         window.dispatchEvent(new CustomEvent("wordmark-cursor", { detail: {
           x: bounds.left + bounds.width / 2,
           y: bounds.top + bounds.height / 2,
