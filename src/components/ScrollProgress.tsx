@@ -49,7 +49,7 @@ export function ScrollProgress() {
         <button
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="relative flex items-center justify-center w-9 h-9 rounded-full bg-background/80 backdrop-blur-xl shadow-lg border border-black/5 hover:bg-black/5 transition-colors group"
+          className="relative flex items-center justify-center w-9 h-9 rounded-full bg-background/80 backdrop-blur-xl shadow-lg border border-border hover:bg-black/5 transition-colors group"
         >
           <svg className="absolute top-0 left-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 56 56">
             <circle

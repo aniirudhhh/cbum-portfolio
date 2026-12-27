@@ -11,7 +11,7 @@ export function Expertise() {
   const [activeItem, setActiveItem] = useState<typeof expertise[0] | null>(null);
 
   return (
-    <section id="expertise" className="py-14 md:py-24 flex flex-col lg:flex-row gap-10 md:gap-16 border-t border-[rgba(0,0,0,0.08)]">
+    <section id="expertise" className="py-14 md:py-24 flex flex-col lg:flex-row gap-10 md:gap-16 border-t border-border">
       {/* Left */}
       <div className="w-full lg:w-1/3 flex flex-col items-start">
         <div className="px-4 py-1.5 rounded-full border border-black/10 dark:border-white/10 text-xs font-bold uppercase tracking-wider mb-8 bg-black/5 dark:bg-white/10 text-foreground">

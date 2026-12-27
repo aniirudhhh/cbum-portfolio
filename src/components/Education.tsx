@@ -11,7 +11,7 @@ export function Education() {
   const [activeItem, setActiveItem] = useState<typeof education[0] | null>(null);
 
   return (
-    <section id="education" className="py-14 md:py-24 border-t border-[rgba(0,0,0,0.08)]">
+    <section id="education" className="py-14 md:py-24 border-t border-border">
       <div className="flex flex-col mb-8 md:mb-12">
         <div className="px-4 py-1.5 rounded-full border border-black/10 dark:border-white/10 text-xs font-bold uppercase tracking-wider mb-8 self-start bg-black/5 dark:bg-white/10 text-foreground">
           Education
@@ -50,7 +50,7 @@ export function Education() {
                 {edu.institution}
               </p>
 
-              <div className="mt-auto pt-3 md:pt-6 border-t border-black/5 flex flex-col gap-1">
+              <div className="mt-auto pt-3 md:pt-6 border-t border-border flex flex-col gap-1">
                 {edu.specialization && (
                   <span className="text-sm font-medium text-foreground/70">
                     <strong className="text-foreground">Specialization:</strong> {edu.specialization}

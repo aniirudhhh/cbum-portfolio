@@ -33,7 +33,7 @@ export function About() {
   const activeItem = aboutData.find(item => item.id === activeModal);
 
   return (
-    <section id="about" className="py-14 md:py-24 flex flex-col gap-10 md:gap-16 border-t border-[rgba(0,0,0,0.08)] mt-4 md:mt-12">
+    <section id="about" className="py-14 md:py-24 flex flex-col gap-10 md:gap-16 border-t border-border mt-4 md:mt-12">
       {/* Top Split */}
       <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-start">
         <div className="w-full md:w-1/2 flex flex-col items-start">

@@ -69,7 +69,7 @@ export function FeaturedProjects() {
   }, []);
 
   return (
-    <section ref={containerRef} id="projects" className="py-14 md:py-24 border-t border-[rgba(0,0,0,0.08)]">
+    <section ref={containerRef} id="projects" className="py-14 md:py-24 border-t border-border">
       {/* Header */}
       <div className="flex flex-col mb-10 md:mb-24">
         <div className="px-4 py-1.5 rounded-full border border-black/10 dark:border-white/10 text-xs font-bold normal-case md:uppercase tracking-normal md:tracking-wider mb-8 self-start bg-black/5 dark:bg-white/10 text-foreground">

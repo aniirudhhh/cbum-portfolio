@@ -20,7 +20,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-14 md:py-32 w-full flex flex-col md:flex-row gap-10 md:gap-8 justify-between relative z-10 border-t border-black/10 mt-6 md:mt-12">
+    <section id="contact" className="py-14 md:py-32 w-full flex flex-col md:flex-row gap-10 md:gap-8 justify-between relative z-10 border-t border-border mt-6 md:mt-12">
 
       {/* Left Side */}
       <div className="w-full md:w-1/2 flex flex-col justify-between">
@@ -42,7 +42,7 @@ export function Contact() {
         <div className="mt-8 md:mt-16 flex flex-col items-start gap-8">
           <a
             href="mailto:shivamkr026@gmail.com"
-            className="flex items-center gap-4 bg-transparent hover:bg-black/5 transition-colors rounded-full p-2 pr-6 border border-black/10"
+            className="flex items-center gap-4 bg-transparent hover:bg-black/5 transition-colors rounded-full p-2 pr-6 border border-border"
           >
             <div className="w-10 h-10 rounded-full bg-foreground flex items-center justify-center text-background font-bold">
               <span className="text-[10px] uppercase tracking-widest">Email</span>
