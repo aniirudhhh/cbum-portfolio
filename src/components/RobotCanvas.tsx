@@ -133,6 +133,26 @@ export function RobotCanvas({ url = "/astra_robot.glb" }: { url?: string }) {
     };
   }, [minimized, reducedMotion]);
 
+  // Phone keyboards cover fixed elements, so lift the robot by the keyboard height.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const root = document.documentElement;
+    const update = () => {
+      const covered = window.innerHeight - viewport.height - viewport.offsetTop;
+      const keyboard = viewport.scale <= 1.05 && covered > 120 ? Math.round(covered) : 0;
+      root.style.setProperty("--keyboard-offset", `${keyboard}px`);
+    };
+    update();
+    viewport.addEventListener("resize", update);
+    viewport.addEventListener("scroll", update);
+    return () => {
+      viewport.removeEventListener("resize", update);
+      viewport.removeEventListener("scroll", update);
+      root.style.removeProperty("--keyboard-offset");
+    };
+  }, []);
+
   function greet() {
     setWaveInteraction(value => value + 1);
     requestVersion.current += 1;

@@ -347,3 +347,6 @@ section[id] { scroll-margin-top: 6rem; }
 
 .robot-greet { white-space: nowrap; flex-shrink: 0; }
 @media (max-width: 767px) { .robot-action-row { width: max-content; position: relative; left: 100%; transform: translateX(-100%); } }
+
+/* Keep the robot above the phone keyboard. */
+.robot-companion { transform: translateY(calc(-1 * var(--keyboard-offset, 0px))); transition: transform 180ms ease; }
