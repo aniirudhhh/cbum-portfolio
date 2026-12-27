@@ -10,14 +10,7 @@ export function answerPortfolioQuestion(question: string): string {
   if (/contact|email|reach|hire|hiring|available/.test(text)) return "You can contact Shivam at shivamkr026@gmail.com about product, growth or analytics opportunities.";
   if (/zepto|project|concept|prototype|built|case study/.test(text)) return "ZeptoAssist is a concept with a front-end prototype using mock data, not a live product. Built in Lovable.dev (unpublished, with no real AI or backend connected), it shows the refund and human-escalation flows alongside a PRD, metrics plan, A/B test plan and phased rollout.";
   if (/lightbite|food|business|founder/.test(text)) return findExperience(/lightbite/i, /co-founder/i)?.summary || "Shivam co-founded LightBite from Mar 2025 to Aug 2025, bringing street food vendors online and serving 300+ customers over 6 months.";
-  if (/numero|marketing|seo|aeo|geo|campaign|associate/.test(text)) {
-    const associate = findExperience(/numero uno/i, /growth & operations associate/i);
-    const intern = findExperience(/numero uno/i, /digital marketing intern/i);
-    return [
-      associate ? `${associate.role} (${associate.dates}): ${associate.summary}` : "",
-      intern ? `${intern.role} (${intern.dates}): ${intern.summary}` : "",
-    ].filter(Boolean).join(" ");
-  }
+  if (/numero|marketing|seo|aeo|geo|campaign|associate/.test(text)) return "Shivam had two roles at Numero Uno Marketing. As Growth & Operations Associate (Sept–Nov 2026), he built Looker Studio dashboards and planned a website restructuring. As Digital Marketing Intern (Dec 2025–Mar 2026), he published 16+ articles and ran Meta ads A/B tests.";
   if (/jyothi|operations|inventory|dispatch/.test(text)) return findExperience(/jyothi wood/i, /operations intern/i)?.summary || "Shivam worked as an Operations Intern at Jyothi Wood Trading Company (Sept–Oct 2025), checking stock, matching records and tracking orders.";
   if (/educat|stud|degree|college|cgpa|bba|graduat/.test(text)) return `Shivam completed a ${education[0].degree} at ${education[0].institution} (${education[0].graduated}), specializing in ${education[0].specialization}, with a CGPA of ${education[0].cgpa}.`;
   if (/certif|training|qualification/.test(text)) return `Shivam’s certifications include ${certifications.map((item) => `${item.title} through ${item.issuer}`).join(" and ")}.`;

@@ -344,3 +344,6 @@ section[id] { scroll-margin-top: 6rem; }
 @media (hover: hover) and (pointer: fine) {
   .nav-btn-lg:hover .nav-icon { transform: rotate(-45deg); }
 }
+
+.robot-greet { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 767px) { .robot-action-row { width: max-content; position: relative; left: 100%; transform: translateX(-100%); } }
