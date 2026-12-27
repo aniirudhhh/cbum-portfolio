@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Loader } from "@/components/Loader";
 import { DeferredRobot } from "@/components/DeferredRobot";
 import { CommandPalette } from "@/components/CommandPalette";
+import { siteUrl } from "@/lib/site";
 
 const wordmarkHindi = Noto_Sans_Devanagari({ subsets: ["devanagari"], weight: "600", variable: "--font-wordmark-hindi", display: "swap" });
 
@@ -16,11 +17,9 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: "Shivam Kumar | Product, Growth & Analytics",
   description: "Shivam Kumar’s portfolio: hands-on experience in entrepreneurship, digital marketing and operations, with a focus on product, growth and analytics.",
   openGraph: {
@@ -30,6 +29,25 @@ export const metadata: Metadata = {
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Shivam Kumar",
+  url: siteUrl,
+  email: "mailto:shivamkr026@gmail.com",
+  sameAs: ["https://linkedin.com/in/shivamkr026"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bengaluru",
+    addressRegion: "Karnataka",
+    addressCountry: "India",
+  },
+  alumniOf: {
+    "@type": "EducationalOrganization",
+    name: "T. John Group of Institutions",
+  },
 };
 
 export default function RootLayout({
@@ -46,6 +64,10 @@ export default function RootLayout({
         />
       </head>
       <body className={`${montserrat.variable} ${wordmarkHindi.variable} antialiased font-sans text-foreground bg-background selection:bg-foreground selection:text-background`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Loader />
           <a href="#main-content" className="skip-link">Skip to content</a>

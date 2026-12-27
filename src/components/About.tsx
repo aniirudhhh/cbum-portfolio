@@ -12,7 +12,7 @@ const aboutData = [
     id: 1,
     title: "What shaped me",
     short: "Co-founding LightBite put me close to the customer and the everyday realities of running a business. Working with vendors, managing stock and serving customers taught me to consider both the idea and what it takes to deliver it.",
-    detail: "Building LightBite from the ground up forced me to wear multiple hats. I handled everything from vendor negotiations and inventory management to directly serving our customers. This hands-on experience taught me that a great idea is only as good as its execution. It gave me a deep appreciation for the operational realities behind a product and the importance of truly listening to user feedback on the front lines."
+    detail: "Building LightBite from the ground up forced me to wear multiple hats. I handled pricing, inventory and vendor coordination while directly serving our customers. This hands-on experience taught me that a great idea is only as good as its execution. It gave me a deep appreciation for the operational realities behind a product and the importance of listening to user feedback on the front lines."
   },
   {
     id: 2,
@@ -33,7 +33,7 @@ export function About() {
   const activeItem = aboutData.find(item => item.id === activeModal);
 
   return (
-    <section id="about" className="py-14 md:py-24 flex flex-col gap-10 md:gap-16 border-t border-[rgba(0,0,0,0.08)] mt-4 md:mt-12">
+    <section id="about" className="py-14 md:py-24 flex flex-col gap-10 md:gap-16 border-t border-border mt-4 md:mt-12">
       {/* Top Split */}
       <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-start">
         <div className="w-full md:w-1/2 flex flex-col items-start">

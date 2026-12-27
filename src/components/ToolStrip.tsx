@@ -3,33 +3,33 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { 
+import {
   FaWordpress,
-  FaSlack,
   FaFigma,
-  FaJira,
-  FaTrello,
-  FaGoogle,
   FaMeta,
-  FaShopify,
   FaChartPie,
+  FaChartColumn,
+  FaMagnifyingGlassChart,
+  FaTableCells,
+  FaFileLines,
+  FaCodeBranch,
   FaRobot
 } from "react-icons/fa6";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Defined exactly based on the previous tools list, with a few extra AI/Product ones to pad out the marquee
+// Aligned with the current toolkit and résumé
 const icons = [
-  { Icon: FaChartPie, color: "#E37400", name: "Analytics" },
-  { Icon: FaJira, color: "#0052CC", name: "Jira" },
-  { Icon: FaSlack, color: "#4A154B", name: "Slack" },
-  { Icon: FaMeta, color: "#0468FF", name: "Meta Ads" },
+  { Icon: FaChartPie, color: "#E37400", name: "GA4" },
+  { Icon: FaChartColumn, color: "#4285F4", name: "Looker Studio" },
+  { Icon: FaMagnifyingGlassChart, color: "#34A853", name: "Google Search Console" },
+  { Icon: FaTableCells, color: "#0F9D58", name: "Google Sheets" },
+  { Icon: FaMeta, color: "#0468FF", name: "Meta Ads Manager" },
   { Icon: FaFigma, color: "#F24E1E", name: "Figma" },
   { Icon: FaWordpress, color: "#21759B", name: "WordPress" },
-  { Icon: FaRobot, color: "#412991", name: "AI Tools" },
-  { Icon: FaGoogle, color: "#DB4437", name: "Google Workspace" },
-  { Icon: FaShopify, color: "#96BF48", name: "Shopify" },
-  { Icon: FaTrello, color: "#0052CC", name: "Trello" },
+  { Icon: FaRobot, color: "#412991", name: "Claude & ChatGPT" },
+  { Icon: FaFileLines, color: "#52525B", name: "PRD Writing" },
+  { Icon: FaCodeBranch, color: "#0EA5E9", name: "A/B Testing" },
 ];
 
 export function ToolStrip() {

@@ -1,12 +1,10 @@
 "use client";
 
-import { ScrambleLabel } from "@/components/ui/text-scramble";
-
 import { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
-import { ArrowRight, Sparkles, FileText, CheckCircle2 } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { InfoModal } from "@/components/InfoModal";
 import { LightBiteVisual, NumeroUnoVisual, ZeptoAssistVisual } from "@/components/ProjectVisuals";
 
@@ -14,18 +12,13 @@ interface ProjectItem {
   id: string;
   title: string;
   role: string;
-  timeline: string;
+  timeline?: string;
   problem: string;
   execution: string;
   impact: string;
   tags: string[];
   badge: string;
   visualComponent: React.ComponentType;
-  deepDive: {
-    overview: string;
-    sections: { heading: string; content: string }[];
-    takeaways: string[];
-  };
 }
 
 const projects: ProjectItem[] = [
@@ -33,107 +26,36 @@ const projects: ProjectItem[] = [
     id: "lightbite",
     title: "LightBite",
     role: "Co-Founder",
-    timeline: "Mar 2025 — Aug 2025",
-    problem: "Needed a reliable, low-waste operating system to manage perishable inventory across 25+ SKUs while concurrently running daily B2B outreach for a newly founded food venture.",
-    execution: "Formulated daily consumption and reorder checklists, standardized vendor delivery SLAs, and iterated menu recipes directly using feedback from customer discovery interviews.",
-    impact: "Achieved operational profitability within the early months, maintaining 98%+ order accuracy and serving 300+ unique customers across Bangalore.",
-    tags: ["Go-To-Market", "Operations", "Customer Discovery", "P&L Ownership"],
+    timeline: "Mar 2025 - Aug 2025",
+    problem: "Bring street food vendors online for working professionals living in PGs and hostels.",
+    execution: "Ran customer interviews, redesigned the ordering flow in Figma, and used sales data to promote the top 5 combos.",
+    impact: "Served 300+ customers in 6 months and raised average order value by 22%.",
+    tags: ["Customer Interviews", "Figma", "Google Sheets", "Vendor Coordination"],
     badge: "Founder Case Study",
     visualComponent: LightBiteVisual,
-    deepDive: {
-      overview: "LightBite was built from the ground up to solve daily nutrition and meal friction for busy campus and office communities. Running it required wearing multiple hats across inventory, vendor negotiations, and customer front-lines.",
-      sections: [
-        {
-          heading: "01. Operational Framework & Supply Chain",
-          content: "Built standardized daily stock reconciliation checklists and minimum reorder points (ROPs) across 25+ perishable SKUs. Negotiated vendor delivery terms to guarantee 98% on-time kitchen fulfillment, keeping food waste below 4%."
-        },
-        {
-          heading: "02. Customer Discovery & Rapid Iteration",
-          content: "Conducted over 50 structured in-person customer interviews during the first month. Trimming slower-moving dishes allowed us to focus kitchen capacity on high-margin corporate combo packs and daily subscription orders."
-        },
-        {
-          heading: "03. Unit Economics & Profitability",
-          content: "Tracked ingredient unit costs meticulously against B2B price points, ensuring positive unit margins from month one and reaching operational profitability without external capital."
-        }
-      ],
-      takeaways: [
-        "Great ideas mean nothing without disciplined execution and vendor reliability.",
-        "Listening directly to paying customers on the front line yields better roadmap insights than any abstract hypothesis.",
-        "Operating with real P&L constraints builds a rigorous product instinct for prioritizing what genuinely moves the needle."
-      ]
-    }
   },
   {
     id: "numerouno",
     title: "Numero Uno",
-    role: "Digital Marketing Intern",
-    timeline: "Dec 2025 — Mar 2026",
-    problem: "Client campaigns (including Fit24 and Vitalyears) lacked structured long-tail keyword clustering, reliable GA4 interaction tracking, and systematic creative testing for audience acquisition.",
-    execution: "Researched high-intent search clusters, published 16+ on-page SEO optimized articles via WordPress, crafted 7+ visual creatives in Figma/Canva, and supported Meta Ads audience segmentation.",
-    impact: "Monitored website engagement trends in GA4 and Google Business Profile, delivering baseline attribution data that guided ongoing content scheduling and paid creative optimization.",
-    tags: ["SEO Strategy", "GA4 Analytics", "A/B Testing", "Meta Ads"],
-    badge: "Growth & Analytics Case Study",
+    role: "Digital Marketing Intern (Dec 2025 - Mar 2026), Growth & Operations Associate (Sept 2026 - Nov 2026)",
+    problem: "Client brands needed search content, and the agency's own website needed clear priorities.",
+    execution: "Published articles, tested Meta ads, built Looker Studio dashboards and planned the website restructuring.",
+    impact: "The winning ad variant improved click-through rate by about 14% (relative). The dashboards helped decide which pages to fix first.",
+    tags: ["GA4", "Looker Studio", "AEO/GEO", "Meta Ads", "WordPress", "Figma"],
+    badge: "Growth & Operations Case Study",
     visualComponent: NumeroUnoVisual,
-    deepDive: {
-      overview: "At Numero Uno Marketing, I collaborated with cross-functional growth teams to bridge content creation with data-driven audience measurement for client digital footprints.",
-      sections: [
-        {
-          heading: "01. Search Strategy & Cluster Architecture",
-          content: "Identified high-volume, low-competition query clusters in fitness and health. Produced and published 16+ comprehensive, SEO-optimized articles with internal linking structures and meta descriptions on WordPress."
-        },
-        {
-          heading: "02. Visual Creative Iterations",
-          content: "Designed 7+ branded visual creatives using Figma and Canva, aligning visual hierarchy with audience interest hooks for organic blogs and social placements."
-        },
-        {
-          heading: "03. GA4 Attribution & Campaign Testing",
-          content: "Set up and monitored engagement event tracking inside Google Analytics 4 and Google Business Profile. Supported audience cohort segmentation and creative A/B testing on Meta Ads Manager to track engagement differences."
-        }
-      ],
-      takeaways: [
-        "Content velocity must be backed by technical SEO fundamentals and keyword intent mapping.",
-        "Analytics is only useful when it translates directly into actionable next steps for creative and content teams.",
-        "Clear audience segmentation prevents wasted ad spend and improves organic content relevance."
-      ]
-    }
   },
   {
     id: "zeptoassist",
     title: "ZeptoAssist AI",
-    role: "AI Product Management Case Study",
-    timeline: "IIT Roorkee iHUB x Masai",
-    problem: "In 10-minute quick-commerce, post-delivery support complaints (missing groceries, wrong replacements, transit spills) flood human support agents, causing high CSAT drops and customer churn risk.",
-    execution: "Authored an end-to-end PRD with user journey mapping and risk mitigation matrices. Designed an LLM + RAG triage workflow over order history and store policies, assembling a working functional prototype using Lovable.dev, Claude API, and Make.com.",
-    impact: "Formulated a structured experimentation framework: proxy resolution latency reduction, hallucination guardrails, and a multi-phase rollout plan (Shadow verification ➔ 10% canary ➔ Full automated triage).",
-    tags: ["AI Product Management", "RAG Architecture", "PRD Writing", "Claude API", "Make.com"],
+    role: "Concept & Prototype",
+    timeline: "May 2026 - June 2026",
+    problem: "Public reviews showed problems with Zepto's support after an order.",
+    execution: "Grouped the reviews into 5 problems, wrote a PRD with refund rules, fraud checks and human escalation, and built a front-end prototype in Lovable.dev.",
+    impact: "A clickable front-end prototype with mock order data, plus a plan for metrics, A/B testing and a phased rollout. It is a prototype, not a live product.",
+    tags: ["PRD Writing", "LLM & RAG Concepts", "Lovable.dev", "Figma", "A/B Testing"],
     badge: "AI Product Case Study",
     visualComponent: ZeptoAssistVisual,
-    deepDive: {
-      overview: "Completed as an intensive AI Product Management case study through IIT Roorkee iHUB x Masai. The project tackled one of the most critical friction points in quick-commerce: automating post-delivery dispute resolution with high confidence and zero hallucinations.",
-      sections: [
-        {
-          heading: "01. Problem Framing & PRD Development",
-          content: "Mapped the dual user journey: the anxious buyer wanting immediate resolution vs. the overwhelmed tier-1 support rep. Wrote comprehensive PRD specifications, edge-case user stories, and acceptance criteria for automated instant credits vs. human escalation."
-        },
-        {
-          heading: "02. RAG & LLM System Architecture",
-          content: "Designed a Retrieval-Augmented Generation (RAG) pipeline: customer complaints query the Vector DB containing the order packing checklist, store return SOPs, and delivery timestamps. The Claude API analyzes contextual consistency, outputting confidence scores and deterministic triage actions."
-        },
-        {
-          heading: "03. Interactive Prototype Implementation",
-          content: "Assembled a working prototype connecting a Lovable.dev frontend with Make.com webhook automation and the Claude API. Validated end-to-end response times under 30 seconds for routine issues like missing items."
-        },
-        {
-          heading: "04. Risk Mitigation & Rollout Strategy",
-          content: "Constructed a strict hallucination prevention policy: any dispute over ₹150 or with ambiguous photographic evidence routes seamlessly to human tier-2 agents with pre-filled context summaries. Designed a phased rollout plan with clear guardrails."
-        }
-      ],
-      takeaways: [
-        "AI product features need rigorous guardrails, deterministic policy checks, and graceful human handoffs.",
-        "Writing a crisp PRD with clear edge cases is 80% of solving AI agent reliability problems.",
-        "Prototyping with tools like Claude API and Make.com bridges the gap between theoretical product specs and functional engineering reality."
-      ]
-    }
   }
 ];
 
@@ -147,7 +69,7 @@ export function FeaturedProjects() {
   }, []);
 
   return (
-    <section ref={containerRef} id="projects" className="py-14 md:py-24 border-t border-[rgba(0,0,0,0.08)]">
+    <section ref={containerRef} id="projects" className="py-14 md:py-24 border-t border-border">
       {/* Header */}
       <div className="flex flex-col mb-10 md:mb-24">
         <div className="px-4 py-1.5 rounded-full border border-black/10 dark:border-white/10 text-xs font-bold normal-case md:uppercase tracking-normal md:tracking-wider mb-8 self-start bg-black/5 dark:bg-white/10 text-foreground">
@@ -163,7 +85,7 @@ export function FeaturedProjects() {
           Featured Work: Proof of Execution.
         </ScrollReveal>
         <p className="mt-4 text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed">
-          From founding a profitable venture to AI product discovery and digital growth, each project reflects structured thinking, metrics, and follow-through.
+          From co-founding a food venture to digital growth, operations and a concept & prototype, each project reflects structured thinking and clear execution.
         </p>
       </div>
 
@@ -185,7 +107,7 @@ export function FeaturedProjects() {
                     {project.title}
                   </h3>
                   <p className="font-sans text-sm font-semibold tracking-normal md:tracking-wider normal-case md:uppercase text-foreground/60">
-                    {project.role} • {project.timeline}
+                    {project.role}{project.timeline ? ` • ${project.timeline}` : ""}
                   </p>
                 </div>
 
@@ -194,7 +116,7 @@ export function FeaturedProjects() {
                   {project.tags.map((tag, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-2.5 py-1 bg-black/5 dark:bg-white/10 text-foreground/80 rounded-[2px] font-sans text-xs md:text-[11px] font-semibold tracking-normal md:tracking-wider normal-case md:uppercase"
+                      className="px-2.5 py-1 bg-black/5 dark:bg-white/10 text-foreground/80 rounded-full font-sans text-xs md:text-[11px] font-semibold tracking-normal md:tracking-wider normal-case md:uppercase"
                     >
                       {tag}
                     </span>
@@ -206,10 +128,10 @@ export function FeaturedProjects() {
                   <button
                     type="button"
                     onClick={() => setActiveModalProject(project)}
-                    className="inline-flex w-full sm:w-auto justify-center min-h-11 items-center gap-2.5 px-6 py-3.5 rounded-[2px] bg-foreground text-background text-xs font-bold normal-case md:uppercase tracking-normal md:tracking-widest hover:opacity-85 transition-opacity cursor-pointer group"
+                    className="nav-btn nav-btn-menu nav-btn-lg w-full sm:w-auto justify-between sm:justify-start"
                   >
-                    <ScrambleLabel>Read Full Case Study</ScrambleLabel>
-                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1 duration-200" />
+                    <span className="nav-roll"><span data-text="Read Full Case Study">Read Full Case Study</span></span>
+                    <span className="nav-icon"><ArrowRight size={18} aria-hidden="true" /></span>
                   </button>
                 </div>
               </div>
@@ -217,14 +139,14 @@ export function FeaturedProjects() {
               {/* Right Column (Scrolls past) */}
               <div className="w-full min-w-0 lg:w-[62%] flex flex-col gap-4 sm:gap-6 lg:gap-8">
 
-                {/* Interactive Visual Console */}
+                {/* Visual Summary Panel */}
                 <Visual />
 
                 {/* Narrative Breakdown Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 bg-card-soft p-4 sm:p-6 lg:p-8 rounded-2xl md:rounded-[24px] thin-border">
                   <div className="flex flex-col gap-2">
                     <span className="text-xs md:text-[11px] font-sans font-bold tracking-normal md:tracking-widest normal-case md:uppercase text-muted border-b border-border pb-2">
-                      01. The Problem
+                      01. Problem
                     </span>
                     <p className="text-sm md:text-base font-normal text-foreground/80 leading-relaxed">
                       {project.problem}
@@ -233,7 +155,7 @@ export function FeaturedProjects() {
 
                   <div className="flex flex-col gap-2">
                     <span className="text-xs md:text-[11px] font-sans font-bold tracking-normal md:tracking-widest normal-case md:uppercase text-muted border-b border-border pb-2">
-                      02. The Execution
+                      02. What I did
                     </span>
                     <p className="text-sm md:text-base font-normal text-foreground/80 leading-relaxed">
                       {project.execution}
@@ -241,18 +163,9 @@ export function FeaturedProjects() {
                   </div>
 
                   <div className="flex flex-col gap-2 md:col-span-2 pt-3 border-t border-border">
-                    <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-2">
-                      <span className="text-xs md:text-[11px] font-sans font-bold tracking-normal md:tracking-widest normal-case md:uppercase text-muted">
-                        03. The Impact & Evidence
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setActiveModalProject(project)}
-                        className="min-h-11 inline-flex items-center text-xs font-sans font-bold normal-case md:uppercase tracking-normal md:tracking-wider text-foreground underline underline-offset-4 hover:opacity-70 transition-opacity cursor-pointer"
-                      >
-                        Inspect PRD & Full Notes →
-                      </button>
-                    </div>
+                    <span className="text-xs md:text-[11px] font-sans font-bold tracking-normal md:tracking-widest normal-case md:uppercase text-muted">
+                      03. Result
+                    </span>
                     <p className="text-base md:text-lg font-medium text-foreground leading-relaxed mt-1">
                       {project.impact}
                     </p>
@@ -275,50 +188,34 @@ export function FeaturedProjects() {
         detail={
           activeModalProject && (
             <div className="flex flex-col gap-3 text-left font-sans">
-              {/* Overview */}
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                <span className="block font-display text-xs md:text-[11px] font-bold normal-case md:uppercase tracking-normal md:tracking-wider text-white/50 mb-1">
-                  Executive Summary
-                </span>
-                <p className="text-sm text-white/85 leading-relaxed">
-                  {activeModalProject.deepDive.overview}
-                </p>
-              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <h4 className="font-display text-sm sm:text-base font-bold text-white mb-2 flex items-center gap-2">
+                    <FileText size={15} className="text-white/60 shrink-0" /> 01. Problem
+                  </h4>
+                  <p className="text-sm text-white/75 leading-relaxed">
+                    {activeModalProject.problem}
+                  </p>
+                </div>
 
-              {/* In-depth Sections */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {activeModalProject.deepDive.sections.map((sec, sIdx) => (
-                  <div key={sIdx} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-                    <h4 className="font-display text-sm sm:text-base font-bold text-white mb-2 flex items-center gap-2">
-                      <FileText size={15} className="text-white/60 shrink-0" /> {sec.heading}
-                    </h4>
-                    <p className="text-sm text-white/75 leading-relaxed">
-                      {sec.content}
-                    </p>
-                  </div>
-                ))}
-              </div>
+                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <h4 className="font-display text-sm sm:text-base font-bold text-white mb-2 flex items-center gap-2">
+                    <FileText size={15} className="text-white/60 shrink-0" /> 02. What I did
+                  </h4>
+                  <p className="text-sm text-white/75 leading-relaxed">
+                    {activeModalProject.execution}
+                  </p>
+                </div>
 
-              {/* Key Takeaways */}
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                <span className="block font-display text-xs md:text-[11px] font-bold normal-case md:uppercase tracking-normal md:tracking-wider text-white/50 mb-2">
-                  Key Retrospective Learnings
-                </span>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
-                  {activeModalProject.deepDive.takeaways.map((item, tIdx) => (
-                    <li key={tIdx} className="flex items-start gap-2.5 text-sm text-white/80 leading-relaxed">
-                      <CheckCircle2 size={15} className="text-white/70 shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <h4 className="font-display text-sm sm:text-base font-bold text-white mb-2 flex items-center gap-2">
+                    <FileText size={15} className="text-white/60 shrink-0" /> 03. Result
+                  </h4>
+                  <p className="text-sm text-white/85 leading-relaxed">
+                    {activeModalProject.impact}
+                  </p>
+                </div>
               </div>
-
-              {activeModalProject.id === "zeptoassist" && (
-                <p className="text-xs md:text-[11px] font-sans text-white/40 border-t border-white/10 pt-3">
-                  * Note: Case study completed under IIT Roorkee iHUB x Masai AI PM training. Focuses on product discovery, RAG system design, and functional prototype validation.
-                </p>
-              )}
             </div>
           )
         }

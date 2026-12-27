@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { finishStartup, waitForRobot } from "@/lib/startup";
+import { finishStartup } from "@/lib/startup";
 
 export function Loader() {
   const overlay = useRef<HTMLDivElement>(null);
@@ -58,18 +58,14 @@ export function Loader() {
       resetScroll();
       element.dataset.counting = "true";
     };
-    let unsubscribeRobot = () => {};
-    const exitTimer = window.setTimeout(() => {
-      unsubscribeRobot = waitForRobot(beginCounting);
-    }, 200);
+    const exitTimer = window.setTimeout(beginCounting, 100);
     // A late animation event must not leave scrolling locked.
     let releaseTimer: number | undefined;
     const fallback = window.setTimeout(() => {
       beginExit();
       releaseTimer = window.setTimeout(() => release.current(), 1200);
-    }, 6000);
+    }, 2500);
     return () => {
-      unsubscribeRobot();
       window.cancelAnimationFrame(scrollFrame);
       window.cancelAnimationFrame(frame);
       window.clearTimeout(exitTimer);
@@ -97,7 +93,7 @@ export function Loader() {
         <div className="overflow-hidden"><div className="loader-text-inner font-semibold text-xs md:text-sm tracking-widest uppercase text-right">Shivam <br /> Kumar</div></div>
       </div>
       <div className="flex justify-between items-end">
-        <div className="overflow-hidden"><h1 className="loader-text-inner font-display text-[clamp(2.5rem,8vw,7rem)] font-bold tracking-tighter leading-[0.85] uppercase">PRODUCT <br /> PORTFOLIO</h1></div>
+        <div className="overflow-hidden"><div className="loader-text-inner font-display text-[clamp(2.5rem,8vw,7rem)] font-bold tracking-tighter leading-[0.85] uppercase">PRODUCT <br /> PORTFOLIO</div></div>
         <div className="loader-counter font-display text-[clamp(3rem,8vw,7rem)] font-bold tracking-tighter tabular-nums" aria-label="Loading portfolio">
           <div className="loader-counter-strip" aria-hidden="true">
             {Array.from({ length: 101 }, (_, value) => <span key={value}>{value.toString().padStart(3, "0")}%</span>)}

@@ -2,7 +2,7 @@
 
 import { ResumeLinks } from "@/components/ResumeLinks";
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
 import { LiveTime } from "@/components/LiveTime";
 
@@ -20,7 +20,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-14 md:py-32 w-full flex flex-col md:flex-row gap-10 md:gap-8 justify-between relative z-10 border-t border-black/10 mt-6 md:mt-12">
+    <section id="contact" className="py-14 md:py-32 w-full flex flex-col md:flex-row gap-10 md:gap-8 justify-between relative z-10 border-t border-border mt-6 md:mt-12">
 
       {/* Left Side */}
       <div className="w-full md:w-1/2 flex flex-col justify-between">
@@ -42,12 +42,12 @@ export function Contact() {
         <div className="mt-8 md:mt-16 flex flex-col items-start gap-8">
           <a
             href="mailto:shivamkr026@gmail.com"
-            className="flex items-center gap-4 bg-transparent hover:bg-black/5 transition-colors rounded-full p-2 pr-6 border border-black/10"
+            className="flex items-center gap-4 bg-transparent hover:bg-black/5 transition-colors rounded-full p-2 pr-6 border border-border"
           >
             <div className="w-10 h-10 rounded-full bg-foreground flex items-center justify-center text-background font-bold">
               <span className="text-[10px] uppercase tracking-widest">Email</span>
             </div>
-            <span className="font-semibold text-xs tracking-wider uppercase text-foreground">shivamkr026@gmail.com</span>
+            <span className="font-semibold text-xs tracking-wider text-foreground">shivamkr026@gmail.com</span>
           </a>
           <ResumeLinks />
           <LiveTime />
@@ -61,12 +61,15 @@ export function Contact() {
             Tell me a little about your team, the opportunity and how I can help.
           </p>
           <a
-            href="mailto:shivamkr026@gmail.com?subject=Let%27s%20connect"
-            className="mt-4 md:mt-8 inline-flex items-center justify-center gap-2 bg-foreground text-background font-bold tracking-widest uppercase text-xs px-5 md:px-8 py-3 md:py-5 rounded-[2px] hover:bg-black/80 dark:hover:bg-white/80 transition-colors"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=shivamkr026@gmail.com&su=Let%27s%20connect"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-btn nav-btn-menu nav-btn-lg mt-4 md:mt-8"
           >
-            Email me <ArrowUpRight size={16} aria-hidden="true" />
+            <span className="nav-roll"><span data-text="Email me">Email me</span></span>
+            <span className="nav-icon"><ArrowRight size={18} aria-hidden="true" /></span>
           </a>
-          <p className="mt-4 text-sm text-muted">Opens your email app. You can also copy my address and use your preferred inbox.</p>
+          <p className="mt-4 text-sm text-muted">Opens Gmail in a new tab. You can also copy my address and use any email app.</p>
           <button type="button" onClick={copyEmail} className="mt-5 text-sm font-semibold underline underline-offset-4 py-2">
             Copy email address
           </button>

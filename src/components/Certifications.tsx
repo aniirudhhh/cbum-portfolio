@@ -11,7 +11,7 @@ export function Certifications() {
   const [activeItem, setActiveItem] = useState<typeof certifications[0] | null>(null);
 
   return (
-    <section className="py-12 md:py-24 border-t border-[rgba(0,0,0,0.08)]">
+    <section className="py-12 md:py-24 border-t border-border">
       <div className="flex flex-col mb-8 md:mb-12">
         <ScrollReveal
           baseOpacity={0}

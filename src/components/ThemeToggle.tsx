@@ -50,7 +50,7 @@ export function ThemeToggle({ side = "bottom" }: { side?: "top" | "bottom" }) {
       <MagneticButton className="inline-flex">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center justify-center px-5 py-3 rounded-[2px] bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition-colors text-xs font-bold uppercase tracking-widest text-foreground"
+          className="flex items-center justify-center px-5 py-3 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition-colors text-xs font-bold uppercase tracking-widest text-foreground"
           aria-label="Toggle theme"
           aria-expanded={isOpen}
         >

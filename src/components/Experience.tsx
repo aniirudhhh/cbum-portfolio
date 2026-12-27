@@ -3,8 +3,9 @@ import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
 
 export function Experience() {
   return (
-    <section id="experience" className="py-14 md:py-24 bg-card-soft w-screen relative left-1/2 -translate-x-1/2 flex justify-center">
-      <div className="w-full max-w-[1480px] px-4 md:px-8 lg:px-12 flex flex-col">
+    <section id="experience" className="relative isolate py-14 md:py-24">
+      <div aria-hidden="true" className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-card-soft" />
+      <div className="w-full flex flex-col">
         {/* Header */}
         <div className="flex flex-col md:flex-row gap-6 md:gap-16 items-start mb-10 md:mb-16">
           <div className="w-full md:w-1/2 flex flex-col items-start">
@@ -29,11 +30,11 @@ export function Experience() {
         </div>
 
         {/* Rows */}
-        <div className="flex flex-col border-t border-[rgba(0,0,0,0.08)]">
+        <div className="flex flex-col border-t border-border">
           {experience.map((item) => (
             <div
               key={item.id}
-              className="group flex flex-col md:flex-row justify-between md:items-center py-5 md:py-12 border-b border-[rgba(0,0,0,0.08)] hover:bg-black/[0.02] transition-colors -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 cursor-default"
+              className="group flex flex-col md:flex-row justify-between md:items-center py-5 md:py-12 border-b border-border hover:bg-black/[0.02] transition-colors -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 cursor-default"
             >
               <div className="w-full md:w-2/3 flex flex-col md:pr-8 mb-4 md:mb-0">
                 <h3 className={`text-xl md:text-2xl font-bold tracking-tight mb-2 ${item.highlight ? "text-foreground" : "text-foreground/90"}`}>
