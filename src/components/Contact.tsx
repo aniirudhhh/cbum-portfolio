@@ -35,7 +35,7 @@ export function Contact() {
             {"Let’s\nConnect"}
           </ScrollReveal>
           <p className="text-base font-medium text-foreground/60 max-w-sm mt-4 leading-relaxed">
-            Hiring for a product, growth or analytics role—or working on an interesting problem? I’d love to connect.
+            Hiring for a product, growth or analytics role, or working on an interesting problem? I’d love to connect.
           </p>
         </div>
 

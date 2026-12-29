@@ -46,7 +46,7 @@ export function Experience() {
               </div>
               <div className="w-full md:w-1/3 flex md:justify-end">
                 <span className="text-sm md:text-base font-medium tracking-normal text-muted group-hover:text-foreground transition-colors">
-                  {item.dates.replace(" — ", "–")}
+                  {item.dates}
                 </span>
               </div>
             </div>

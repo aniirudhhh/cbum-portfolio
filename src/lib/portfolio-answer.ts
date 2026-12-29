@@ -20,5 +20,5 @@ export function answerPortfolioQuestion(question: string): string {
   if (/experience|work|intern|career/.test(text)) return "Shivam worked at Numero Uno Marketing in two roles (Growth & Operations Associate, Sept–Nov 2026; Digital Marketing Intern, Dec 2025–Mar 2026), as an Operations Intern at Jyothi Wood Trading Company (Sept–Oct 2025), and as Co-Founder of LightBite (Mar–Aug 2025).";
   if (/interest|hobb|passion/.test(text)) return "Shivam is interested in consumer psychology, emerging technology and generative AI products.";
   if (/who|about|yourself|shivam|owner/.test(text)) return "Shivam is a BBA graduate specializing in Data Analytics and Marketing, with experience in growth, digital marketing, operations and co-founding LightBite.";
-  return "I don’t have that detail in Shivam’s portfolio yet—try asking about his projects, experience, education, tools or contact information.";
+  return "I don’t have that detail in Shivam’s portfolio yet. Try asking about his projects, experience, education, tools or contact information.";
 }

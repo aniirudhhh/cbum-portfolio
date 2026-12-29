@@ -199,7 +199,7 @@ export function RobotCanvas({ url = "/astra_robot.glb" }: { url?: string }) {
             setInputClosing(false);
             setInputOpen(true);
           }}
-          aria-label="Ask about me — open robot companion"
+          aria-label="Ask about me, open robot companion"
         >
           ✦ Ask about me
         </button>

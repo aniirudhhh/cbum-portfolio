@@ -49,7 +49,7 @@ export const experience = [
     role: "Growth & Operations Associate",
     company: "Numero Uno Marketing Pvt. Ltd.",
     location: "Bengaluru, Karnataka",
-    dates: "SEPT 2026 — NOV 2026",
+    dates: "SEPT 2026–NOV 2026",
     summary: "Built Looker Studio dashboards from GA4 data to prioritise website fixes, planned a 30-day website and content restructuring with short requirement docs, coordinated with a freelance web developer, planned and drafted a 10-part AI visibility (AEO/GEO) blog series, and explained website audit findings to non-technical people. Role ended because the company stopped operations."
   },
   {
@@ -57,7 +57,7 @@ export const experience = [
     role: "Digital Marketing Intern",
     company: "Numero Uno Marketing Pvt. Ltd.",
     location: "Bengaluru, Karnataka",
-    dates: "DEC 2025 — MAR 2026",
+    dates: "DEC 2025–MAR 2026",
     summary: "Researched topics for Fit24 and Vitalyears using Google autocomplete, Keyword Planner and trending searches. Published 16+ articles on WordPress with Figma graphics. Ran Meta ads A/B tests one change at a time; the winning variant improved click-through rate by about 14% (relative)."
   },
   {
@@ -65,7 +65,7 @@ export const experience = [
     role: "Operations Intern",
     company: "Jyothi Wood Trading Company",
     location: "Bengaluru, Karnataka",
-    dates: "SEP 2025 — OCT 2025",
+    dates: "SEP 2025–OCT 2025",
     summary: "Counted and checked stock, matched the manual register with computer records, and tracked incoming and dispatched orders."
   },
   {
@@ -73,7 +73,7 @@ export const experience = [
     role: "Co-Founder",
     company: "LightBite",
     location: "Bengaluru, Karnataka",
-    dates: "MAR 2025 — AUG 2025",
+    dates: "MAR 2025–AUG 2025",
     summary: "Brought street food vendors online, mainly for working professionals living in PGs and hostels. Ran 20+ customer interviews, redesigned the ordering flow from 5 steps to 3 in Figma, analysed sales across 25+ items in Google Sheets, and promoted the top 5 combos (average order value rose 22%). Served 300+ customers over 6 months while managing pricing, inventory and vendor coordination.",
     highlight: true
   }
@@ -84,16 +84,16 @@ export const education = [
     degree: "Bachelor of Business Administration",
     institution: "T. John Group of Institutions, Bengaluru",
     specialization: "Data Analytics & Marketing",
-    graduated: "2023 — 2026",
+    graduated: "2023–2026",
     cgpa: "7.85",
-    detail: "I completed my BBA at T. John Group of Institutions, Bengaluru (2023 — 2026), specializing in Data Analytics and Marketing, with a CGPA of 7.85. My portfolio brings that academic focus together with experience in digital marketing, growth, operations and co-founding LightBite."
+    detail: "I completed my BBA at T. John Group of Institutions, Bengaluru (2023–2026), specializing in Data Analytics and Marketing, with a CGPA of 7.85. My portfolio brings that academic focus together with experience in digital marketing, growth, operations and co-founding LightBite."
   },
   {
     degree: "Higher Secondary",
     institution: "Sardar Patel Memorial College, Nalanda",
     board: "Bihar School Examination Board",
     stream: "PCMB",
-    years: "2021 — 2023",
+    years: "2021–2023",
     detail: "I studied Physics, Chemistry, Mathematics and Biology at Sardar Patel Memorial College in Nalanda from 2021 to 2023, under the Bihar School Examination Board. I later pursued Business Administration with a specialization in Data Analytics and Marketing."
   }
 ];

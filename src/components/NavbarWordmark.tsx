@@ -30,7 +30,7 @@ export function NavbarWordmark() {
     return () => window.removeEventListener("wordmark-cursor", reveal);
   }, []);
   return (
-    <a ref={ref} href="#hero" aria-label="Shivam — home"
+    <a ref={ref} href="#hero" aria-label="Shivam, home"
       onPointerEnter={() => { chooseLanguage(); setIsRevealing(true); }}
       onPointerLeave={() => setIsRevealing(false)}
       onFocus={() => { chooseLanguage(); setIsRevealing(true); }}
