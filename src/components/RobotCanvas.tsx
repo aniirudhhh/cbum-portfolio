@@ -58,7 +58,8 @@ export function RobotCanvas({ url = "/astra_robot.glb" }: { url?: string }) {
   const userChoice = useRef<"minimized" | "open" | null>(null);
   const [messageKind, setMessageKind] = useState<"greeting" | "answer">("greeting");
   const [speaking, setSpeaking] = useState(false);
-  const [minimized, setMinimized] = useState(false);
+  // Phones start with the small button, so the robot does not cover the intro text.
+  const [minimized, setMinimized] = useState(() => window.innerWidth < 768);
   const [quiet, setQuiet] = useState(false);
   const [robotEngaged, setRobotEngaged] = useState(false);
   useEffect(() => {
@@ -103,7 +104,7 @@ export function RobotCanvas({ url = "/astra_robot.glb" }: { url?: string }) {
     const syncWithScroll = () => {
       if (userChoice.current !== null || inputOpen || inputClosing || thinking || speaking) return;
       const vh = window.innerHeight || 800;
-      if (window.scrollY > vh * 0.6) setMinimized(true);
+      if (window.innerWidth < 768 || window.scrollY > vh * 0.6) setMinimized(true);
       else if (window.scrollY <= vh * 0.25) setMinimized(false);
     };
     window.addEventListener("scroll", syncWithScroll, { passive: true });

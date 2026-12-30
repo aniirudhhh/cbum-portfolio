@@ -4,15 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { finishStartup } from "@/lib/startup";
 
-const NAME = "Shivam Kumar";
-const TYPE_MS = 900;
+const NAME = "Shivam";
+const TYPE_MS = 840;
 const FOUND_MS = 550;
+// The inline script in layout.tsx reads the same key to hide the loader on a refresh.
+const INTRO_KEY = "intro-seen";
 
 export function Loader() {
   const overlay = useRef<HTMLDivElement>(null);
   const release = useRef<() => void>(() => {});
   const [typed, setTyped] = useState(0);
-  const [time, setTime] = useState("");
   const [isComplete, setIsComplete] = useState(false);
   const found = typed >= NAME.length;
 
@@ -20,6 +21,14 @@ export function Loader() {
     const element = overlay.current;
     if (!element) return;
     const root = document.documentElement;
+    // Seen already in this tab: open the page directly.
+    if (root.dataset.introSeen === "true") {
+      const skip = window.requestAnimationFrame(() => {
+        setIsComplete(true);
+        finishStartup();
+      });
+      return () => window.cancelAnimationFrame(skip);
+    }
     const previousOverflow = document.body.style.overflow;
     const previousRootOverflow = root.style.overflow;
     const previousRestoration = window.history.scrollRestoration;
@@ -46,6 +55,7 @@ export function Loader() {
     release.current = () => {
       if (finished) return;
       finished = true;
+      try { sessionStorage.setItem(INTRO_KEY, "true"); } catch { /* Storage is optional. */ }
       window.cancelAnimationFrame(frame);
       restorePage();
       resetScroll();
@@ -59,10 +69,7 @@ export function Loader() {
       releaseTimer = window.setTimeout(() => release.current(), 800);
     };
     const tick = (now: number) => {
-      if (!start) {
-        start = now;
-        setTime(new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
-      }
+      if (!start) start = now;
       if (window.scrollY !== 0) resetScroll();
       const progress = Math.min(1, (now - start) / typeMs);
       setTyped(Math.floor(progress * NAME.length));
@@ -90,13 +97,9 @@ export function Loader() {
       onAnimationEnd={(event) => {
         if (event.target === event.currentTarget && event.animationName === "loader-fade-out") release.current();
       }}
-      className="loader-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center gap-7 bg-[#111111] px-6 text-[#F7F7F5]">
+      className="loader-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center gap-8 bg-[#111111] px-6 text-[#F7F7F5]">
       <div aria-hidden="true" className="contents">
-        <div className="absolute inset-x-6 top-6 flex justify-between text-sm font-medium text-white/60 md:inset-x-12 md:top-10 md:text-base">
-          <span>Portfolio</span>
-          <span className="tabular-nums">{time}</span>
-        </div>
-        <svg viewBox="0 0 120 90" className="w-[clamp(9rem,18vw,14rem)]">
+        <svg viewBox="0 0 120 90" className="w-[clamp(12rem,20vw,17rem)]">
           <rect x="4" y="8" width="112" height="76" rx="26" fill="#ECECEA" />
           <rect x="14" y="18" width="92" height="56" rx="18" fill="#0b0b0d" />
           <g fill="none" stroke="#4FD8F5" strokeWidth="5" strokeLinecap="round">
@@ -105,11 +108,10 @@ export function Loader() {
               : <path d="M41 40v10M79 40v10M56 61h8" style={{ transform: `translateX(${look}px)`, transition: "transform 120ms linear" }} />}
           </g>
         </svg>
-        <div className="flex h-14 w-full max-w-[20rem] items-center gap-3 rounded-full border border-white/30 px-5 text-xl md:h-16 md:max-w-[28rem] md:px-6 md:text-2xl">
-          <Search size={20} className="shrink-0 text-[#93b4f5]" />
+        <div className="flex h-[4.5rem] w-full max-w-[17rem] items-center gap-4 rounded-full border border-white/30 px-7 text-3xl font-medium md:h-20 md:max-w-[22rem] md:px-8 md:text-4xl">
+          <Search size={26} className="shrink-0 text-[#93b4f5]" />
           <span className="whitespace-nowrap">{NAME.slice(0, typed)}{!found && <span className="loader-caret" />}</span>
         </div>
-        <p className="text-sm text-white/60 md:text-base">{found ? "Found him!" : "Searching..."}</p>
       </div>
     </div>
   );

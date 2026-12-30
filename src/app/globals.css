@@ -62,6 +62,7 @@ body {
 
 /* Base styles for Lenis smooth scrolling */
 .loader-overlay { will-change: opacity; }
+html[data-intro-seen="true"] .loader-overlay { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   #hero[data-intro-pending="true"] :is(.hero-cursive, .hero-portrait, .hero-text-left, .hero-text-right) { opacity: 0; }
 }

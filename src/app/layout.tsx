@@ -58,6 +58,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("intro-seen"))document.documentElement.dataset.introSeen="true"}catch(e){}` }}
+        />
         <link
           href="https://cdn.jsdelivr.net/npm/@fontsource-variable/google-sans-flex/index.css"
           rel="stylesheet"
