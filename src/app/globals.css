@@ -61,40 +61,16 @@ body {
 }
 
 /* Base styles for Lenis smooth scrolling */
-.loader-overlay { will-change: transform; }
+.loader-overlay { will-change: opacity; }
 @media (prefers-reduced-motion: no-preference) {
   #hero[data-intro-pending="true"] :is(.hero-cursive, .hero-portrait, .hero-text-left, .hero-text-right) { opacity: 0; }
 }
-html[data-starting="true"] { scroll-behavior: auto !important; }
+html[data-starting="true"] { scroll-behavior: auto !important; background: #111111; }
 html[data-starting="true"] body { overflow-anchor: none; }
-.loader-text-inner { animation: loader-text-enter 650ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-.loader-counter { height: 1em; line-height: 1; overflow: hidden; }
-.loader-counter-strip { will-change: transform; }
-.loader-counter-strip span { display: block; height: 1em; line-height: 1; }
-.loader-overlay[data-counting="true"] .loader-counter-strip {
-  animation: loader-count 800ms steps(100, end) forwards;
-}
-@keyframes loader-count {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -100em, 0); }
-}
-.loader-overlay[data-leaving="true"] {
-  animation: loader-curtain-exit 600ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
-  pointer-events: none;
-}
-@keyframes loader-text-enter {
-  from { transform: translate3d(0, 110%, 0); }
-  to { transform: translate3d(0, 0, 0); }
-}
-@keyframes loader-curtain-exit {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -100%, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .loader-text-inner { animation-duration: 1ms; }
-  .loader-overlay[data-counting="true"] .loader-counter-strip { animation-duration: 1ms; }
-  .loader-overlay[data-leaving="true"] { animation-duration: 1ms; }
-}
+.loader-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: #93b4f5; }
+.loader-overlay[data-leaving="true"] { animation: loader-fade-out 400ms ease-out forwards; pointer-events: none; }
+@keyframes loader-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .loader-overlay[data-leaving="true"] { animation-duration: 1ms; } }
 
 /* Keep viewport width stable when overlays stop smooth scrolling. */
 html {
